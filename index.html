@@ -141,6 +141,30 @@ dialog::backdrop { background: rgba(7,24,39,.7); }
 .art-next svg.lucide { color: var(--gold); width: 22px; height: 22px; }
 .close { position: sticky; top: 0; float: right; z-index: 3; margin: 10px 10px -46px 0; width: 36px; height: 36px; display: grid; place-items: center; border: 0; background: rgba(0,0,0,.5); color: #fff; cursor: pointer; border-radius: 3px; }
 
+/* ---------- Ноутбук и компьютер: крупнее текст ---------- */
+@media (min-width: 961px) {
+  body { font-size: 17px; }
+  .hero p { font-size: 19px; }
+  .sos span { font-size: 16px; }
+  .meta { font-size: 14px; }
+  .item h3 { font-size: 23px; }
+  .item p { font-size: 16.5px; line-height: 1.6; }
+  .go { font-size: 15px; }
+  .item.big p { font-size: 18px; }
+  .memo h2 { font-size: 36px; }
+  .memo-head p { font-size: 17px; max-width: 420px; }
+  .memo-item { padding: 26px 26px; }
+  .memo-item b { font-size: 19px; margin-bottom: 4px; }
+  .memo-item span { font-size: 16px; }
+  footer { font-size: 16px; }
+  .org-form { font-size: 13px; }
+  .org-name { font-size: 24px; }
+  .foot-col svg.lucide { width: 18px; height: 18px; }
+  .copy { font-size: 14px; }
+  .art-body { font-size: 18px; }
+  .art-body h3 { font-size: 20px; }
+}
+
 /* ---------- Появление ---------- */
 .reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
 .reveal.in { opacity: 1; transform: none; }
