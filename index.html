@@ -78,7 +78,7 @@ svg.lucide { width: 18px; height: 18px; stroke-width: 1.8; flex: none; }
 .item-body { padding: 18px 20px 20px; display: flex; flex-direction: column; flex: 1; }
 .meta { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--muted); }
 .meta svg.lucide { width: 14px; height: 14px; }
-.item h3 { font-size: 21px; line-height: 1.2; margin: 10px 0 8px; color: var(--ink); }
+.item h3 { font-size: 21px; line-height: 1.2; margin: 0 0 8px; color: var(--ink); }
 .item p { margin: 0; color: var(--muted); font-size: 15px; }
 .go { margin-top: auto; padding-top: 16px; display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 600; color: var(--navy-2); }
 .go svg.lucide { width: 16px; height: 16px; transition: transform .25s; }
@@ -127,7 +127,7 @@ dialog::backdrop { background: rgba(7,24,39,.7); }
 .art .cover { aspect-ratio: 16 / 7; }
 .art .num { font-size: 16px; padding: 10px 14px 9px; }
 .art-in { padding: 26px 44px 36px; }
-.art h2 { font-size: 34px; line-height: 1.12; margin: 10px 0 20px; color: var(--navy); }
+.art h2 { font-size: 34px; line-height: 1.12; margin: 4px 0 20px; color: var(--navy); }
 .art-body { font-size: 17px; line-height: 1.65; }
 .art-body p { margin: 0 0 14px; }
 .art-body h3 { font: 600 18px/1.35 "Golos Text", Arial, sans-serif; margin: 26px 0 8px; color: var(--ink); }
@@ -647,13 +647,13 @@ function render() {
   $("grid").innerHTML = NEWS.map((n, i) => `
     <article class="item reveal ${i === 0 ? "big" : ""}" data-i="${i}" tabindex="0" role="button" aria-label="${n.title}">
       ${cover(n, i)}
-      <div class="item-body">${meta(n)}<h3>${n.title}</h3><p>${n.lead}</p><span class="go">Читать<i data-lucide="arrow-right"></i></span></div>
+      <div class="item-body"><h3>${n.title}</h3><p>${n.lead}</p><span class="go">Читать<i data-lucide="arrow-right"></i></span></div>
     </article>`).join("");
 }
 
 function openArticle(i) {
   const n = NEWS[i], next = (i + 1) % NEWS.length;
-  $("art").innerHTML = `${cover(n, i)}<div class="art-in">${meta(n)}<h2>${n.title}</h2><div class="art-body">${n.body}</div>
+  $("art").innerHTML = `${cover(n, i)}<div class="art-in"><h2>${n.title}</h2><div class="art-body">${n.body}</div>
     <button class="art-next" data-next="${next}"><span><small>Следующая статья</small><b>${NEWS[next].title}</b></span><i data-lucide="arrow-right"></i></button></div>`;
   icons();
   if (!$("modal").open) $("modal").showModal();
